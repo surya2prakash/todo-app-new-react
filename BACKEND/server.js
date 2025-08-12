@@ -22,7 +22,12 @@ app.use(cookieParser());
 
  const PORT = process.env.PORT || 7000 
 
+const router = require("./routes/route");
 
+app.use("/api/v1",router);
+
+const db = require("./Storage/storage");
+  db();
 
 app.listen(PORT,()=>{
     console.log(`App is listen at ${PORT} `)
