@@ -12,7 +12,7 @@ export default function TodoList() {
 
     
 
-    const[todolist,setTodolist] = useState([]);
+    
    
     function changeHandler(e){
         e.preventDefault();
@@ -34,28 +34,52 @@ export default function TodoList() {
           if(input.task === '' || input.TaskDate === ''){
                toast.error("Fill the task and date");
                return;
-          }
-          
-        
+          }else{
 
-      const newTask ={
-          task:input.task,
-          date:input.TaskDate,
-          id:Date.now()
-      };
-        setTodolist((prev)=>[...prev,newTask]);
+            const data = {
+                 todoTask:input.task,
+                 dueDate:input.TaskDate
+            }
 
-      toast.success("Task is added");
-                setInput({
+            task(data);
+                
+            setInput({
                     task:'',
                     TaskDate:''
                 })
-
-    
+          }
 
             };
 
-      console.log(todolist);
+            async function task(data) {
+
+                try{
+
+                
+                const response = await fetch("http://localhost:5000/api/v1/createtask",{
+                    method:"POST",
+                    credentials:"include",
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+                    body:JSON.stringify(data)
+                })
+
+                const result = await response.json();
+
+                if(result.success)
+                {
+                    toast.success(result.message);
+                }else{
+                    toast.error(result.message);
+                }
+            }catch(err){
+
+                console.log(err.message);
+
+            }
+            }
+      
 
 
   return (
@@ -66,7 +90,7 @@ export default function TodoList() {
                  <button className='task_btn'>Add</button>
                   </form>
 
-            <div className='ShowTask'>
+            {/* <div className='ShowTask'>
                 {
                      todolist.length === 0 ?(<p>No task</p>):(
                          
@@ -83,7 +107,7 @@ export default function TodoList() {
                          
                      )
                 }
-            </div>
+            </div> */}
            
     </div>
   )
