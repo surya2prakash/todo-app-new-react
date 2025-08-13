@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, {  useState } from 'react'
 import './SignUp.css'
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
@@ -16,7 +16,7 @@ export default function SignUp() {
       confirmPass:""
    });
 
-   const[form,setForm] = useState('');
+   
 
    function changeHandler(event){
     event.preventDefault();
@@ -45,8 +45,16 @@ export default function SignUp() {
           toast.error('Password Not match');
           return;
         }else{
-          setForm(input);
-          toast.success("SignUp successfull");
+       
+          const data = {
+           firstName: input.firstName,
+           lastName:input.lastName,
+           email:input.signEmail,
+           password:input.signPassword,
+           confirmPassword:input.confirmPass
+          }
+          signUp(data);
+         
 
           navigate("/login");
 
@@ -57,10 +65,46 @@ export default function SignUp() {
             signPassword:"",
             confirmPass:""
           })
+          
+          
         }     
    }
 
-   console.log(form);
+   
+
+ 
+
+  
+
+   //data send kar do backend ko
+
+   async function signUp(data){
+    try{
+
+      const response = await fetch("http://localhost:5000/api/v1/sign",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          
+        },
+        body:JSON.stringify(data)
+
+      }
+      );
+
+      const result = await response.json();
+      if(result.success)
+      {
+        toast.success(result.message);
+      }else{
+         toast.error(result.message)
+      }
+
+    }catch(err){
+     console.error("Error",err.message)
+
+    }
+   }
 
   return (
     <div className='sign-main'>
