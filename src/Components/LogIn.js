@@ -4,7 +4,7 @@ import "./LogIn.css"
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 
-export default function LogIn({isloggedIn,setloggedIn}) {
+export default function LogIn({setloggedIn}) {
   
   const[input,setInput] = useState({
           email:'',
@@ -12,7 +12,7 @@ export default function LogIn({isloggedIn,setloggedIn}) {
 
   });
 
-  const[form,setForm]=useState('');
+  
 
   const navigate = useNavigate();
 
@@ -39,20 +39,52 @@ export default function LogIn({isloggedIn,setloggedIn}) {
             toast.error("Only gmail accepted")
             return;
     }else{
-          setForm(input);
-          toast.success("login Successfully..")
-           setloggedIn(true);
+        
+         const data ={
+              email:input.email,
+              password:input.password
+         };
+
+         login(data);
+        
           setInput({
             email:"",
             password:""
           })
 
-          navigate("/todolist");
+         
     }
 
   }
 
-  console.log(form);
+
+  async function login(data) {
+    try{
+       
+      const response = await fetch("http://localhost:5000/api/v1/login",{
+        method:"POST",
+        credentials:"include",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify(data)
+      } )
+
+      const result = await response.json();
+
+      if(result.success){
+           toast.success(result.message);
+           setloggedIn(true);
+            navigate("/todolist");
+      }else{
+        toast.error(result.message);
+      }
+
+    }catch(err){
+      console.error("Error message:",err.message);
+    }
+    
+  }
   
   return (
     <div className='login_container'>
@@ -65,6 +97,7 @@ export default function LogIn({isloggedIn,setloggedIn}) {
                   <div className='login-input-container'>
                   <label htmlFor='login_password'>Password</label>
                   <input type='password' placeholder='enter your password' name='password' onChange={changeHandler} value={input.password}/>
+                 
                   </div>
                   <button className='login-btn'>Log-In</button>
             </form>
