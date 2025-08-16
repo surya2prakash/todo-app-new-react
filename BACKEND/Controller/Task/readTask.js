@@ -45,6 +45,7 @@ exports.getAllTask = async(req,res) =>{
     try{
 
         const id = req.payload.id;
+       
 
 
         const tasks = await Task.find({userId:id});
@@ -58,11 +59,11 @@ exports.getAllTask = async(req,res) =>{
         }
 
         //yhan aaye matalb sare task mil gye honge to tum usko show kar do
-
+      
         return res.status(200).json({
             success:true,
             message:"All Task ",
-            tasks
+            newtask:tasks
         })
 
     }catch(err){

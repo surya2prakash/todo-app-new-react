@@ -1,7 +1,9 @@
 
+const Task = require("../../Model/todoList")
+
 exports.createTask = async(req,res)=>{
     try{
-        const {todoTask,status} = req.body ;
+        const {todoTask,dueDate} = req.body ;
 
 
         const id = req.payload.id;
@@ -18,9 +20,9 @@ exports.createTask = async(req,res)=>{
         
         //task create kar do 
 
-        const newtask = await todoTask.create({
+        const newtask = await Task.create({
              todoTask,
-             status,
+             dueDate,
              userId:id
         })
 

@@ -7,6 +7,7 @@ exports.signUp = async(req,res)=>{
       try{
 
           const {firstName,lastName,email,password,confirmPassword} = req.body;
+          
 
           if(!firstName || !lastName)
           {

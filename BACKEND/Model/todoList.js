@@ -11,8 +11,8 @@ const taskSchema = mongoose.Schema({
     todoTask:{
         type:String,
         required:true,
-        trim:true,
-        minLength:[3,"task must be greater then 3 charecter"],
+        // trim:true,
+        // minLength:[3,"task must be greater then 3 charecter"],
 
        },
       status:{

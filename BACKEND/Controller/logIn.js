@@ -64,16 +64,17 @@ exports.userLogin = async(req,res)=>{
         const token = jwt.sign(payload,process.env.JWT_SECRET,{expiresIn:'2h'})
 
         //ager password match ho gya hai to login show kro
-
-        return res.cookie("token",token,{
+        let options ={
             httpOnly:true,
-            secure:true,
-            maxAge:2*60*60*1000
+           secure:true,
+           maxAge: 1 * 60 * 60 * 1000 ,
+             sameSite: "none"
+        }
 
-        }).status(200).json({
+        return res.cookie("token",token,options).status(200).json({
             success:true,
             message:"User login successfully..",
-            token
+            
         })
 
     }catch(err){

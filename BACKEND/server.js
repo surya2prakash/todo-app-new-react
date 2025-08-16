@@ -14,25 +14,30 @@ app.use(cookieParser());
  require("dotenv").config();
 
  app.use(cors({
-    origin:"",
+    origin:"http://localhost:3000",
     methods:["GET","POST","DELETE"],
     allowedHeaders:["Content-Type","Authorization"],
-    credentials:true
+    credentials:true,
+   
+   
  }))
 
  const PORT = process.env.PORT || 7000 
 
-const router = require("./routes/route");
 
+
+
+const router = require("./routes/route");
 app.use("/api/v1",router);
+
 
 const db = require("./Storage/storage");
   db();
+  app.get("/",(req,res)=>{
+    res.send(`<h2>Welcome to Dev</h2>`);
+})
 
 app.listen(PORT,()=>{
     console.log(`App is listen at ${PORT} `)
 });
 
-app.get("/",(req,res)=>{
-    res.send(`<h2>Welcome to Dev</h2>`);
-})
